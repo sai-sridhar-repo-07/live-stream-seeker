@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Seeker</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 260px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0f0f13;
+      color: #e8e8ee;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #00d4ff;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 1px;
+    }
+
+    /* Toggle switch */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 20px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      left: 3px; top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .slider { background: #00d4ff; }
+    input:checked + .slider::before { transform: translateX(18px); }
+
+    /* Divider */
+    hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin: 12px 0;
+    }
+
+    /* Settings rows */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .setting-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .setting-sub {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 1px;
+    }
+
+    /* Number input */
+    input[type="number"] {
+      width: 60px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      color: #e8e8ee;
+      font-size: 13px;
+      text-align: center;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: #00d4ff;
+    }
+
+    /* Keyboard shortcut chips */
+    .keys {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .key-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 3px 8px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .key-chip span {
+      color: #00d4ff;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.22);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <div class="title">▶ Stream Seeker</div>
+      <div class="subtitle">Live stream seek controls</div>
+    </div>
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggle-label">ON</span>
+      <label class="switch">
+        <input type="checkbox" id="enabled-toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">Seek amount</div>
+      <div class="setting-sub">seconds per key press</div>
+    </div>
+    <input type="number" id="seek-seconds" min="1" max="60" value="10" />
+  </div>
+
+  <hr />
+
+  <div class="setting-label" style="font-size:11px; margin-bottom:6px; color:rgba(255,255,255,0.4)">
+    Keyboard shortcuts
+  </div>
+  <div class="keys">
+    <div class="key-chip"><span>←</span> Seek back</div>
+    <div class="key-chip"><span>→</span> Seek forward</div>
+  </div>
+
+  <div class="footer">Works on JioHotstar, YouTube, Prime &amp; more</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

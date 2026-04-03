@@ -1,0 +1,161 @@
+/* ============================================================
+   Stream Seeker — Overlay UI
+   Uses a fixed-position container so it stays above the video
+   regardless of page scroll. CSS custom properties make it
+   easy to theme.
+   ============================================================ */
+
+:root {
+  --ss-bg:         rgba(0, 0, 0, 0.72);
+  --ss-bg-hover:   rgba(255, 255, 255, 0.15);
+  --ss-text:       #ffffff;
+  --ss-accent:     #00d4ff;
+  --ss-radius:     10px;
+  --ss-font:       system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ss-shadow:     0 4px 24px rgba(0, 0, 0, 0.55);
+  --ss-transition: 0.18s ease;
+}
+
+/* ── Container ─────────────────────────────────────────────── */
+#stream-seeker-overlay {
+  position:         fixed;
+  z-index:          2147483647;   /* maximum z-index */
+  transform:        translateX(-50%);
+  pointer-events:   none;          /* invisible until shown */
+  opacity:          0;
+  transition:       opacity var(--ss-transition);
+  font-family:      var(--ss-font);
+  user-select:      none;
+  -webkit-user-select: none;
+}
+
+#stream-seeker-overlay.ss-visible {
+  opacity:        1;
+  pointer-events: auto;
+}
+
+/* ── Row of controls ────────────────────────────────────────── */
+.ss-row {
+  display:          flex;
+  align-items:      center;
+  gap:              6px;
+  background:       var(--ss-bg);
+  border-radius:    var(--ss-radius);
+  padding:          6px 10px;
+  box-shadow:       var(--ss-shadow);
+  backdrop-filter:  blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border:           1px solid rgba(255,255,255,0.12);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.ss-btn {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  gap:              4px;
+  background:       transparent;
+  border:           none;
+  color:            var(--ss-text);
+  font-size:        13px;
+  font-family:      var(--ss-font);
+  font-weight:      600;
+  padding:          5px 10px;
+  border-radius:    6px;
+  cursor:           pointer;
+  white-space:      nowrap;
+  transition:       background var(--ss-transition), color var(--ss-transition), transform 0.1s;
+  line-height:      1;
+  letter-spacing:   0.02em;
+}
+
+.ss-btn:hover {
+  background: var(--ss-bg-hover);
+}
+
+.ss-btn:active {
+  transform: scale(0.93);
+}
+
+/* Replay */
+.ss-replay {
+  font-size: 14px;
+}
+
+/* Speed label */
+.ss-speed-label {
+  min-width: 26px;
+  text-align: center;
+}
+
+/* ON / OFF toggle */
+.ss-onoff {
+  color:         var(--ss-accent);
+  border:        1px solid var(--ss-accent);
+  padding:       4px 9px;
+  border-radius: 5px;
+  font-size:     11px;
+  letter-spacing: 0.06em;
+}
+
+.ss-onoff.ss-off {
+  color:         rgba(255,255,255,0.4);
+  border-color:  rgba(255,255,255,0.25);
+}
+
+/* ── Speed dropdown ────────────────────────────────────────── */
+.ss-speed-wrap {
+  position: relative;
+}
+
+.ss-speed-menu {
+  display:       none;
+  position:      absolute;
+  bottom:        calc(100% + 8px);
+  left:          50%;
+  transform:     translateX(-50%);
+  background:    var(--ss-bg);
+  border:        1px solid rgba(255,255,255,0.15);
+  border-radius: var(--ss-radius);
+  box-shadow:    var(--ss-shadow);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding:       4px 0;
+  min-width:     72px;
+  z-index:       2147483647;
+}
+
+.ss-speed-menu.ss-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-speed-option {
+  background:  transparent;
+  border:      none;
+  color:       var(--ss-text);
+  font-family: var(--ss-font);
+  font-size:   13px;
+  padding:     6px 14px;
+  cursor:      pointer;
+  text-align:  center;
+  transition:  background var(--ss-transition);
+  white-space: nowrap;
+}
+
+.ss-speed-option:hover {
+  background: var(--ss-bg-hover);
+}
+
+.ss-speed-option.ss-active {
+  color:       var(--ss-accent);
+  font-weight: 700;
+}
+
+/* ── Separator ─────────────────────────────────────────────── */
+.ss-sep {
+  width:      1px;
+  height:     20px;
+  background: rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
