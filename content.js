@@ -97,7 +97,7 @@
     keyDebounceTimer = setTimeout(() => {
       if (key === "ArrowRight") seekVideo(SEEK_SECONDS);
       else if (key === "ArrowLeft") seekVideo(-SEEK_SECONDS);
-      showOverlay();
+      // Keyboard works silently — no overlay popup on keypress
     }, KEY_DEBOUNCE);
   }
 
@@ -231,6 +231,9 @@
     overlayEl.addEventListener("mousedown", (e) => e.stopPropagation());
     overlayEl.addEventListener("keydown",   (e) => e.stopPropagation());
 
+    // Hide when mouse leaves the overlay (and is not back over the video)
+    overlayEl.addEventListener("mouseleave", hideOverlayIfNotHovered);
+
     positionOverlay();
     document.body.appendChild(overlayEl);
   }
@@ -253,7 +256,16 @@
     positionOverlay();
     overlayEl.classList.add("ss-visible");
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => overlayEl.classList.remove("ss-visible"), AUTO_HIDE_MS);
+    // No auto-hide timer — overlay stays while mouse is over video, hides on mouseleave
+  }
+
+  function hideOverlayIfNotHovered() {
+    // Small delay so moving from video edge onto the overlay itself doesn't flicker
+    hideTimer = setTimeout(() => {
+      if (!overlayEl?.matches(":hover")) {
+        overlayEl?.classList.remove("ss-visible");
+      }
+    }, 120);
   }
 
   function syncToggleButton() {
@@ -287,8 +299,9 @@
 
     createOverlay();
 
-    // Show overlay on hover
+    // Show overlay only while mouse is over the video; hide immediately on leave
     video.addEventListener("mouseenter", showOverlay);
+    video.addEventListener("mouseleave", hideOverlayIfNotHovered);
 
     // Track video resize / reposition
     resizeObserver = new ResizeObserver(positionOverlay);
@@ -320,6 +333,7 @@
     timeHistory.length = 0;
     if (video) {
       video.removeEventListener("mouseenter", showOverlay);
+      video.removeEventListener("mouseleave", hideOverlayIfNotHovered);
       video = null;
     }
   }
